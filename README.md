@@ -39,6 +39,16 @@ python3 app.py
 ```
 The application will be available at http://127.0.0.1:5000.
 
+### Seed dummy data
+```
+export MYSQL_USER=<your-mysql-user>
+export MYSQL_PWD=<your-mysql-password>
+export MYSQL_HOST=localhost
+export MYSQL_DB=tenum_db
+python3 seed_dummy_data.py
+```
+The seeder is idempotent, so you can re-run it to refresh the standard demo accounts, settings, and transactions without creating duplicate records. The actual dummy dataset lives in `fixtures/dummy_data.py`, and it creates one admin user (`admin`) and three member users (`alice`, `brian`, and `carol`). The shared demo password is `Password123!`.
+
 ## 3. Usage
 1. The admin can perform the following roles
 - Add new users.
